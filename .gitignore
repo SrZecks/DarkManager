@@ -1,0 +1,9 @@
+# so as paginas do site entram neste repositorio
+*
+!.gitignore
+!.nojekyll
+!index.html
+!privacidade.html
+!instagram.html
+!estilo.css
+!README.md

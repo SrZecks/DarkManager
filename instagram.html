@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Adaptado de site/instagram.html do Projeto Canais.
+     Required Notice: Copyright Vinicius Freitas (https://github.com/VincFreitas/projeto-canais)
+     Licença: PolyForm Shield 1.0.0, https://polyformproject.org/licenses/shield/1.0.0 -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Voltando ao DarkManager</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <h1 id="titulo">Voltando ao DarkManager…</h1>
+  <p>Esta página só devolve o login do Instagram para o painel aberto no <b>seu</b> computador
+    (<code>127.0.0.1</code>). Nada fica guardado aqui. Se nada acontecer, confira se o painel está aberto e
+    <a id="link" href="#">clique aqui</a>.</p>
+</main>
+<script>
+// O Instagram só aceita retorno https. A porta do painel local vem no começo do "state" ("8765.<segredo>"),
+// que o próprio painel criou e confere na volta.
+(function () {
+  var porta = (new URLSearchParams(location.search).get("state") || "").split(".")[0];
+  if (!/^\d{2,5}$/.test(porta) || +porta > 65535) {
+    document.getElementById("titulo").textContent = "Endereço de retorno inválido";
+    return;
+  }
+  var destino = "http://127.0.0.1:" + porta + "/instagram/retorno" + location.search;
+  document.getElementById("link").href = destino;
+  location.replace(destino);  // replace: o código não fica no histórico
+})();
+</script>
+</body>
+</html>
